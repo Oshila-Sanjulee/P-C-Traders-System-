@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - P&C Trades</title>
+    <link rel="stylesheet" href="loginstyles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">
+            <img src="images/Traders.png">
+        </div>
+        <ul class="nav-links">
+            <li><a href="base.html">Home</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="compare.html">Compare</a></li>
+            <li><a href="aboutus.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="login.html" class="active">Login</a></li>
+        </ul>
+    </nav>
+
+    <!-- Login Form -->
+    <div class="form-container">
+        <h2>Login</h2>
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="text" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <button type="submit" class="btn">Login</button>
+            <p>Don't have an account? <a href="#" id="signInLink">Sign In</a></p>
+        </form>
+    </div>
+
+    <!-- Sign In Form (Hidden by Default) -->
+    <div class="form-container" id="signInFormContainer" style="display: none;">
+        <h2>Sign In</h2>
+        <form id="signInForm">
+            <div class="form-group">
+                <label for="firstname">First Name</label>
+                <input type="text" id="firstname" name="firstname" required>
+            </div>
+            <div class="form-group">
+                <label for="lastname">Last Name</label>
+                <input type="text" id="lastname" name="lastname" required>
+            </div>
+            <div class="form-group">
+                <label for="email2">Email</label>
+                <input type="text" id="email2" name="email2" required>
+            </div>
+            <div class="form-group">
+                <label for="signInPassword">Password</label>
+                <input type="password" id="signInPassword" name="signInPassword" required>
+            </div>
+            <div class="form-group">
+                <label for="confirmpassword">Confirm Password</label>
+                <input type="password" id="confirmpassword" name="confirmpassword" required>
+                <span id="passwordError" class="error-message"></span>
+            </div>
+            <div class="form-group">
+                <label for="mobilenumber">Mobile Number</label>
+                <input type="mobilenumber" id="mobilenumber" name="mobilenumber" required>
+            </div>
+            <!-- <div class="form-group">
+                <label for="district">District</label>
+                <select id="district" name="district" required>
+                    <option value="">Select District</option>
+                    <option value="Matara">Matara</option>
+                    <option value="Dikwella">Dikwella</option>
+                    <option value="Tangall">Tangalle</option>
+                    <option value="Weligama">Weligama</option>
+                    <option value="Deniyaya">Deniyaya</option>
+                </select>
+            </div> -->
+            <button type="submit" class="btn">Sign In</button>
+            <p>Already have an account? <a href="#" id="loginLink">Login</a></p>
+        </form>
+    </div>
+
+    <!-- Success Message (Hidden by Default) -->
+    <div id="successMessage" class="success-message" style="display: none;">
+        <p>You have successfully signed in! Please login to continue.</p>
+    </div>
+
+    <script src="loginscript.js"></script>
+
+<!---------------footer-------------->
+
+        <footer>
+            <div class="footer-content">
+                <p>&copy; 2024 P&C Traders. All rights reserved.</p>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+        </footer>
+    
+</body>
+</html>

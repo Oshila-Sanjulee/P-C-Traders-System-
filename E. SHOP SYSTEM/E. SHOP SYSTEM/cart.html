@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P&C Traders | Cart</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .cart-page {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .cart-page h1 {
+            margin-bottom: 10px;
+        }
+
+        .cart-intro {
+            font-size: 0.95rem;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .cart-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .cart-table th,
+        .cart-table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+
+        .cart-table th {
+            background-color: #f5f5f5;
+            font-weight: 600;
+        }
+
+        .cart-table td.numeric {
+            text-align: right;
+        }
+
+        .cart-empty {
+            padding: 15px;
+            background-color: #fff3cd;
+            border: 1px solid #ffeeba;
+            border-radius: 6px;
+            color: #856404;
+            margin-top: 10px;
+        }
+
+        .cart-actions {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .cart-actions button,
+        .cart-actions a {
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .btn-clear-cart {
+            background-color: #e74c3c;
+            color: #fff;
+        }
+
+        .btn-continue {
+            background-color: #3498db;
+            color: #fff;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .btn-remove-item {
+            background-color: #f39c12;
+            color: #fff;
+            border-radius: 16px;
+            padding: 4px 10px;
+            font-size: 0.8rem;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cart-total {
+            margin-top: 15px;
+            text-align: right;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="images/Traders.png" alt="P&C Traders Logo">
+        </div>
+        <div class="search-bar">
+            <input type="text" placeholder="Search products...">
+            <button>Search</button>
+        </div>
+        <div class="user-actions">
+            <a href="login.html" class="login-button">Login</a>
+            <a href="cart.html" class="cart-button">Cart (0)</a>
+            <a href="userprofile.html" class="profile-button">Profile</a>
+        </div>
+    </header>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <ul>
+            <li><a href="base.html">Home</a></li>
+            <li class="dropdown">
+                <a href="products.html" class="dropbtn">Products</a>
+                <div class="dropdown-content">
+                    <a href="tv.html">TV</a>
+                    <a href="audiio&video.html">Audio &amp; Video</a>
+                    <!-- Add more category pages if you have them -->
+                </div>
+            </li>
+            <li><a href="compare.html">Compare</a></li>
+            <li><a href="aboutus.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section class="cart-page">
+            <h1>Your Cart</h1>
+            <p class="cart-intro">
+                Below you can see the items you have added to your cart. You can review quantities,
+                see the total price, remove items, or clear the cart before proceeding.
+            </p>
+
+            <div id="cart-empty" class="cart-empty" style="display:none;">
+                Your cart is currently empty. Browse the <strong>Products</strong> page and add items to the cart.
+            </div>
+
+            <table id="cart-table" class="cart-table" style="display:none;">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th class="numeric">Unit Price (Rs.)</th>
+                        <th class="numeric">Quantity</th>
+                        <th class="numeric">Subtotal (Rs.)</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="cart-body">
+                    <!-- Filled by JavaScript -->
+                </tbody>
+            </table>
+
+            <div id="cart-total" class="cart-total" style="display:none;">
+                Total: Rs. <span id="cart-total-value">0.00</span>
+            </div>
+
+            <div class="cart-actions">
+                <button id="clear-cart" class="btn-clear-cart">Clear Cart</button>
+                <a href="products.html" class="btn-continue">← Continue Shopping</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2024 P&amp;C Traders. All rights reserved.</p>
+            <ul>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Terms of Service</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <!-- Main scripts -->
+    <script src="script.js"></script>
+    <script src="cartscript.js"></script>
+
+    <!-- Cart page logic -->
+    <script>
+        // Same product data as used in script.js / compare.html
+        const cartProducts = [
+            { id: 1, name: 'Smart TV 55"', price: 499.99 },
+            { id: 2, name: '4K Ultra HD TV', price: 699.99 },
+            { id: 3, name: 'Bluetooth Speaker', price: 99.99 },
+            { id: 4, name: 'Home Theater System', price: 299.99 }
+        ];
+
+        function getCartProductById(id) {
+            return cartProducts.find(p => p.id === id);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const emptyBox = document.getElementById('cart-empty');
+            const table = document.getElementById('cart-table');
+            const body = document.getElementById('cart-body');
+            const totalContainer = document.getElementById('cart-total');
+            const totalValue = document.getElementById('cart-total-value');
+            const clearBtn = document.getElementById('clear-cart');
+
+            // Read cart items from localStorage (array of product IDs)
+            let cartItems = JSON.parse(localStorage.getItem('cartItems') || '[]');
+
+            if (!cartItems.length) {
+                emptyBox.style.display = 'block';
+                table.style.display = 'none';
+                totalContainer.style.display = 'none';
+            } else {
+                // Group by product ID → { id: quantity }
+                const quantityMap = {};
+                cartItems.forEach(id => {
+                    quantityMap[id] = (quantityMap[id] || 0) + 1;
+                });
+
+                let grandTotal = 0;
+
+                Object.keys(quantityMap).forEach(idStr => {
+                    const id = Number(idStr);
+                    const product = getCartProductById(id);
+                    if (!product) return;
+
+                    const qty = quantityMap[id];
+                    const subtotal = product.price * qty;
+                    grandTotal += subtotal;
+
+                    const tr = document.createElement('tr');
+
+                    const tdName = document.createElement('td');
+                    tdName.textContent = product.name;
+
+                    const tdPrice = document.createElement('td');
+                    tdPrice.textContent = product.price.toFixed(2);
+                    tdPrice.classList.add('numeric');
+
+                    const tdQty = document.createElement('td');
+                    tdQty.textContent = qty;
+                    tdQty.classList.add('numeric');
+
+                    const tdSubtotal = document.createElement('td');
+                    tdSubtotal.textContent = subtotal.toFixed(2);
+                    tdSubtotal.classList.add('numeric');
+
+                    const tdAction = document.createElement('td');
+                    const removeBtn = document.createElement('button');
+                    removeBtn.textContent = 'Remove';
+                    removeBtn.classList.add('btn-remove-item');
+                    removeBtn.addEventListener('click', () => {
+                        // Remove all entries of this product from cartItems
+                        cartItems = cartItems.filter(itemId => itemId !== id);
+                        localStorage.setItem('cartItems', JSON.stringify(cartItems));
+
+                        // Refresh header cart count if function exists
+                        if (typeof window.refreshCartFromStorage === 'function') {
+                            window.refreshCartFromStorage();
+                        }
+
+                        // Reload cart page
+                        window.location.reload();
+                    });
+
+                    tdAction.appendChild(removeBtn);
+
+                    tr.appendChild(tdName);
+                    tr.appendChild(tdPrice);
+                    tr.appendChild(tdQty);
+                    tr.appendChild(tdSubtotal);
+                    tr.appendChild(tdAction);
+
+                    body.appendChild(tr);
+                });
+
+                totalValue.textContent = grandTotal.toFixed(2);
+                table.style.display = 'table';
+                totalContainer.style.display = 'block';
+            }
+
+            clearBtn.addEventListener('click', () => {
+                localStorage.removeItem('cartItems');
+                if (typeof window.refreshCartFromStorage === 'function') {
+                    window.refreshCartFromStorage();
+                }
+                window.location.reload();
+            });
+        });
+    </script>
+</body>
+</html>

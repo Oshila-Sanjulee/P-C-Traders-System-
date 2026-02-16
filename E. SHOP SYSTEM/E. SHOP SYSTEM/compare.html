@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compare Products | P&C Traders</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        .compare-page {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .compare-page h1 {
+            margin-bottom: 10px;
+        }
+
+        .compare-intro {
+            font-size: 0.95rem;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .comparison-table th {
+            background-color: #f5f5f5;
+            font-weight: 600;
+        }
+
+        .comparison-table .label-cell {
+            font-weight: 600;
+            text-align: left;
+            background-color: #fafafa;
+            width: 160px;
+        }
+
+        .best {
+            background-color: #d4edda; /* light green */
+        }
+
+        .worst {
+            background-color: #f8d7da; /* light red */
+        }
+
+        .no-selection {
+            padding: 15px;
+            background-color: #fff3cd;
+            border: 1px solid #ffeeba;
+            border-radius: 6px;
+            color: #856404;
+            margin-top: 10px;
+        }
+
+        .compare-actions {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .compare-actions button,
+        .compare-actions a {
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .btn-clear {
+            background-color: #e74c3c;
+            color: #fff;
+        }
+
+        .btn-back {
+            background-color: #3498db;
+            color: #fff;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header copied from other pages -->
+    <header>
+        <div class="logo">
+            <img src="images/Traders.png" alt="P&C Traders Logo">
+        </div>
+        <div class="search-bar">
+            <input type="text" placeholder="Search products...">
+            <button>Search</button>
+        </div>
+        <div class="header-buttons">
+            <a href="login.html" class="login-button">Login</a>
+            <a href="signup.html" class="signup-button">Sign Up</a>
+            <a href="cart.html" class="cart-button">Cart (0)</a>
+            <a href="userprofile.html" class="profile-button">Profile</a>
+        </div>
+    </header>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <ul>
+            <li><a href="base.html">Home</a></li>
+            <li class="dropdown">
+                <a href="products.html" class="dropbtn">Products</a>
+                <div class="dropdown-content">
+                    <a href="tv.html">TV</a>
+                    <a href="audiio&video.html">Audio & Video</a>
+                </div>
+            </li>
+            <li><a href="compare.html" class="active">Compare</a></li>
+            <li><a href="aboutus.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section class="compare-page">
+            <h1>Product Comparison</h1>
+            <p class="compare-intro">
+                Products you marked with <strong>Compare</strong> on the Products page will appear here.
+                You can compare up to five products side by side. The cheapest price is highlighted in green,
+                and the highest in red.
+            </p>
+
+            <div id="no-selection" class="no-selection" style="display:none;">
+                You haven't selected any products yet. Go back to the <strong>Products</strong> page and click
+                the <em>Compare</em> button on 2–5 items.
+            </div>
+
+            <table id="comparison-table" class="comparison-table" style="display:none;">
+                <thead>
+                    <tr>
+                        <th class="label-cell">Feature</th>
+                        <th id="header-col-1"></th>
+                        <th id="header-col-2"></th>
+                        <th id="header-col-3"></th>
+                        <th id="header-col-4"></th>
+                        <th id="header-col-5"></th>
+                    </tr>
+                </thead>
+                <tbody id="comparison-body">
+                    <!-- Filled by JavaScript -->
+                </tbody>
+            </table>
+
+            <div class="compare-actions">
+                <button id="clear-comparison" class="btn-clear">Clear Comparison</button>
+                <a href="products.html" class="btn-back">← Back to Products</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2024 P&C Traders. All rights reserved.</p>
+            <ul>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Terms of Service</a></li>
+                <li><a href="#">Contact Us</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <!-- Optional: reuse cart behaviour -->
+    <script src="cartscript.js"></script>
+
+    <script>
+        // Static product data used for comparison (match IDs from script.js)
+        const allProducts = [
+            { id: 1, name: 'Smart TV 55"', category: 'TV', price: 499.99, brand: 'VisionX', size: '55"', warranty: '2 years' },
+            { id: 2, name: '4K Ultra HD TV', category: 'TV', price: 699.99, brand: 'CrystalView', size: '65"', warranty: '3 years' },
+            { id: 3, name: 'Bluetooth Speaker', category: 'Audio & Video', price: 99.99, brand: 'SoundWave', size: 'Portable', warranty: '1 year' },
+            { id: 4, name: 'Home Theater System', category: 'Audio & Video', price: 299.99, brand: 'CinemaPro', size: '5.1 Channel', warranty: '2 years' }
+        ];
+
+        function getProductById(id) {
+            return allProducts.find(p => p.id === id);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const stored = localStorage.getItem('compareList');
+            const ids = stored ? JSON.parse(stored) : [];
+
+            const noSelectionBox = document.getElementById('no-selection');
+            const table = document.getElementById('comparison-table');
+            const body = document.getElementById('comparison-body');
+            const headerCells = [
+                document.getElementById('header-col-1'),
+                document.getElementById('header-col-2'),
+                document.getElementById('header-col-3'),
+                document.getElementById('header-col-4'),
+                document.getElementById('header-col-5')
+            ];
+
+            if (!ids.length) {
+                noSelectionBox.style.display = 'block';
+                table.style.display = 'none';
+            } else {
+                // Map IDs → product objects
+                const selected = ids
+                    .map(id => getProductById(id))
+                    .filter(p => p); // remove nulls if any
+
+                if (!selected.length) {
+                    noSelectionBox.style.display = 'block';
+                    table.style.display = 'none';
+                    noSelectionBox.textContent = 'No matching products found for the selected IDs.';
+                    return;
+                }
+
+                // Show only as many columns as we have products
+                headerCells.forEach((cell, index) => {
+                    if (selected[index]) {
+                        cell.textContent = selected[index].name;
+                        cell.style.display = '';
+                    } else {
+                        cell.style.display = 'none';
+                    }
+                });
+
+                // Helper to add a row
+                function addRow(label, key, isNumeric = false) {
+                    const tr = document.createElement('tr');
+
+                    const labelCell = document.createElement('td');
+                    labelCell.textContent = label;
+                    labelCell.classList.add('label-cell');
+                    tr.appendChild(labelCell);
+
+                    let min = null;
+                    let max = null;
+
+                    if (isNumeric) {
+                        const numbers = selected.map(p => Number(p[key]));
+                        min = Math.min(...numbers);
+                        max = Math.max(...numbers);
+                    }
+
+                    selected.forEach(p => {
+                        const td = document.createElement('td');
+                        td.textContent = p[key];
+
+                        if (isNumeric) {
+                            const value = Number(p[key]);
+                            if (value === min) td.classList.add('best');
+                            if (value === max) td.classList.add('worst');
+                        }
+
+                        tr.appendChild(td);
+                    });
+
+                    body.appendChild(tr);
+                }
+
+                // Build the table
+                addRow('Category', 'category');
+                addRow('Price (LKR / USD)', 'price', true);
+                addRow('Brand', 'brand');
+                addRow('Size / Type', 'size');
+                addRow('Warranty', 'warranty');
+
+                table.style.display = 'table';
+            }
+
+            // Clear comparison
+            document.getElementById('clear-comparison').addEventListener('click', () => {
+                localStorage.removeItem('compareList');
+                window.location.reload();
+            });
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
